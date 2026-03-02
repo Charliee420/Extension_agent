@@ -203,4 +203,157 @@ const Dashboard = () => {
                                             <h3 className={`text-2xl font-bold mb-2 text-white group-hover:text-indigo-300 transition-colors leading-tight ${item.done ? 'line-through text-slate-500' : ''}`}>
                                                 {item.title}
                                             </h3>
-                                            <p className="text-slate-400 text-sm font-medium mb-10">{item.subjec
+                                            <p className="text-slate-400 text-sm font-medium mb-10">{item.subject}</p>
+
+                                            <button
+                                                onClick={() => handleMarkDone(item.id)}
+                                                className={`mt-auto w-full py-3.5 rounded-xl text-sm font-bold transition-all relative overflow-hidden flex items-center justify-center gap-2 border ${item.done
+                                                        ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20'
+                                                        : 'bg-white/5 text-slate-300 border-white/5 hover:border-indigo-500 hover:bg-indigo-600 hover:text-white'
+                                                    }`}
+                                            >
+                                                {item.done ? (
+                                                    <><span>Completed</span> <span className="text-lg leading-none">✓</span></>
+                                                ) : (
+                                                    'Mark as Done'
+                                                )}
+                                            </button>
+                                        </motion.div>
+                                    ))}
+                                </AnimatePresence>
+                            </div>
+                        </motion.div>
+                    )}
+
+                    {activeTab === 'analytics' && (
+                        <motion.div
+                            key="analytics"
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -20 }}
+                            className="space-y-8 max-w-5xl mx-auto pt-6"
+                        >
+                            <header className="mb-10">
+                                <h2 className="text-4xl font-bold mb-3 text-white tracking-tight">Focus Analytics</h2>
+                                <p className="text-slate-400 text-lg">Your productivity trends over the last 7 days.</p>
+                            </header>
+
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                                {[
+                                    { label: "Total Focus Time", value: "14h 25m", trend: "+2.5h this week" },
+                                    { label: "Current Streak", value: "5 Days", trend: "Personal Best: 12" },
+                                    { label: "Avg Session", value: "42 mins", trend: "Optimal zone" }
+                                ].map((stat, i) => (
+                                    <div key={i} className="bg-[#1E293B]/60 backdrop-blur-md border border-slate-700/50 p-6 rounded-3xl flex flex-col justify-center relative overflow-hidden">
+                                        <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/10 blur-[40px] rounded-full pointer-events-none" />
+                                        <p className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-2">{stat.label}</p>
+                                        <h4 className="text-4xl font-black text-white mb-2">{stat.value}</h4>
+                                        <p className="text-xs font-semibold text-emerald-400">{stat.trend}</p>
+                                    </div>
+                                ))}
+                            </div>
+
+                            {/* Mock Bar Chart */}
+                            <div className="bg-[#1E293B]/60 backdrop-blur-md border border-slate-700/50 p-8 rounded-3xl w-full">
+                                <h3 className="text-lg font-bold text-white mb-8">Focus Hours (Past Week)</h3>
+                                <div className="flex items-end justify-between h-48 gap-2">
+                                    {[
+                                        { day: 'Mon', height: '40%' },
+                                        { day: 'Tue', height: '60%' },
+                                        { day: 'Wed', height: '30%' },
+                                        { day: 'Thu', height: '80%' },
+                                        { day: 'Fri', height: '100%' },
+                                        { day: 'Sat', height: '20%' },
+                                        { day: 'Sun', height: '50%' },
+                                    ].map((bar, i) => (
+                                        <div key={i} className="flex flex-col items-center flex-1 gap-3 group">
+                                            <div className="w-full bg-slate-800 rounded-t-lg relative flex-1 flex items-end">
+                                                <motion.div
+                                                    initial={{ height: 0 }}
+                                                    animate={{ height: bar.height }}
+                                                    transition={{ duration: 1, delay: i * 0.1 }}
+                                                    className={`w-full rounded-t-lg bg-gradient-to-t ${i === 4 ? 'from-indigo-600 to-purple-400' : 'from-slate-600 to-slate-500 group-hover:from-indigo-600/50 group-hover:to-purple-500/50'} relative group-hover:opacity-100 transition-colors`}
+                                                >
+                                                    <div className="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 bg-white text-black text-xs font-bold px-2 py-1 rounded transition-opacity">
+                                                        {bar.height}
+                                                    </div>
+                                                </motion.div>
+                                            </div>
+                                            <span className="text-xs font-bold text-slate-500">{bar.day}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </motion.div>
+                    )}
+
+                    {activeTab === 'ai-planner' && (
+                        <motion.div
+                            key="ai-planner"
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -20 }}
+                            className="space-y-8 max-w-4xl mx-auto pt-6"
+                        >
+                            <header className="text-center mb-10">
+                                <div className="inline-flex items-center justify-center p-3.5 rounded-2xl bg-indigo-500/10 mb-5 border border-indigo-500/20 shadow-inner">
+                                    <span className="text-3xl">✨</span>
+                                </div>
+                                <h2 className="text-4xl font-black mb-4 bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400 tracking-tight">AI Study Director</h2>
+                                <p className="text-slate-400 text-lg max-w-2xl mx-auto font-medium">Paste your syllabus or express your current state below, and let the AI build an optimized, brain-friendly study rhythm instantly.</p>
+                            </header>
+
+                            <div className="bg-[#1E293B]/60 backdrop-blur-2xl border border-indigo-500/20 p-8 rounded-[2rem] shadow-2xl relative overflow-hidden">
+                                <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/10 blur-[80px] rounded-full pointer-events-none" />
+
+                                <h3 className="text-lg font-bold mb-4 text-white">How are you feeling right now?</h3>
+                                <div className="flex flex-wrap gap-3 mb-8">
+                                    {['Focused 🎯', 'Tired ☕', 'Stressed 😫', 'Motivated 🚀'].map(mood => (
+                                        <button key={mood} className="px-5 py-3 rounded-xl bg-black/20 hover:bg-indigo-500/20 border border-slate-700/50 hover:border-indigo-500/50 transition-all text-sm font-semibold tracking-wide text-slate-300 hover:text-white hover:scale-105">
+                                            {mood}
+                                        </button>
+                                    ))}
+                                </div>
+
+                                <textarea
+                                    className="w-full bg-black/40 border border-slate-700/50 rounded-2xl p-6 mb-6 text-slate-200 focus:outline-none focus:border-indigo-500/80 focus:ring-4 focus:ring-indigo-500/10 transition-all font-sans placeholder:text-slate-600 text-lg resize-none relative z-10"
+                                    placeholder="E.g. I have a massive math exam on Friday and I haven't studied integrals yet. I feel overwhelmed..."
+                                    rows={4}
+                                ></textarea>
+
+                                <div className="flex justify-end relative z-10">
+                                    <button className="px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 rounded-xl font-bold text-white shadow-lg shadow-indigo-500/30 transition-all hover:-translate-y-1 hover:shadow-indigo-500/50 flex items-center gap-2">
+                                        <span>Generate Smart Schedule</span>
+                                        <span className="text-xl">✨</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </motion.div>
+                    )}
+
+                    {activeTab === 'gpa' && (
+                        <motion.div
+                            key="gpa"
+                            initial={{ opacity: 0, scale: 0.95 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            className="flex flex-col items-center justify-center h-[60vh] text-center"
+                        >
+                            <div className="w-24 h-24 mb-6 rounded-full bg-[#1E293B] shadow-inner flex items-center justify-center border border-slate-700/50 relative">
+                                <div className="absolute inset-0 border-2 border-indigo-500/20 rounded-full animate-ping" />
+                                <span className="text-4xl opacity-50 relative z-10">🚧</span>
+                            </div>
+                            <h2 className="text-3xl font-bold text-white mb-3">Module in Development</h2>
+                            <p className="text-slate-400 max-w-md font-medium text-lg leading-relaxed">The GPA Calculator is currently being crafted.</p>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+            </main>
+        </div>
+    );
+};
+
+const rootId = document.getElementById('root');
+if (rootId) {
+    const root = createRoot(rootId);
+    root.render(<Dashboard />);
+}
