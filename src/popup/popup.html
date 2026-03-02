@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student OS Popup</title>
+    <!-- We will let Vite inject the CSS dynamically -- but we add basic resets -->
+    <style>
+      body {
+        margin: 0;
+        width: 400px; /* Fixed width for extension popup */
+        height: 600px; /* Fixed height */
+        background-color: #0f172a; /* Tailwind bg-slate-900 */
+        color: white;
+        overflow-x: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./Popup.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+{
+    "manifest_version": 3,
+    "name": "Student Productivity OS",
+    "version": "1.0.0",
+    "description": "An all-in-one AI-powered productivity system for students.",
+    "action": {
+        "default_popup": "src/popup/popup.html",
+        "default_title": "Open Productivity OS"
+    },
+    "background": {
+        "service_worker": "src/background/service_worker.ts",
+        "type": "module"
+    },
+    "permissions": [
+        "storage",
+        "alarms",
+        "notifications",
+        "activeTab",
+        "declarativeNetRequest",
+        "scripting"
+    ],
+    "host_permissions": [
+        "*://*.youtube.com/*",
+        "<all_urls>"
+    ],
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*.youtube.com/watch*"
+            ],
+            "js": [
+                "src/content/youtube_notes.ts"
+            ],
+            "run_at": "document_idle"
+        },
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "src/content/site_blocker.ts"
+            ],
+            "run_at": "document_start"
+        }
+    ]
+}
