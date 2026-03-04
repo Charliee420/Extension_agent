@@ -1,0 +1,2 @@
+(function(){function o(){console.log("Looking for YouTube transcript...");const t=document.querySelectorAll("ytd-transcript-segment-renderer .segment-text");return t.length===0?"Ensure transcript is opened to automatically extract closed captions.":Array.from(t).map(n=>{var e;return((e=n.textContent)==null?void 0:e.trim())||""}).join(" ")}chrome.runtime.onMessage.addListener((t,r,n)=>{if(t.action==="EXTRACT_YT_NOTES"){const e=o();n({text:e})}});
+})()

@@ -25,20 +25,20 @@
   ],
   "content_scripts": [
     {
+      "js": [
+        "assets/youtube_notes.ts-18708458.js"
+      ],
       "matches": [
         "*://*.youtube.com/watch*"
-      ],
-      "js": [
-        "src/content/youtube_notes.ts-loader.js"
       ],
       "run_at": "document_idle"
     },
     {
+      "js": [
+        "assets/site_blocker.ts-0463ffd6.js"
+      ],
       "matches": [
         "<all_urls>"
-      ],
-      "js": [
-        "src/content/site_blocker.ts-loader.js"
       ],
       "run_at": "document_start"
     }
@@ -46,11 +46,19 @@
   "web_accessible_resources": [
     {
       "matches": [
+        "*://*.youtube.com/*"
+      ],
+      "resources": [
+        "assets/youtube_notes.ts-18708458.js"
+      ],
+      "use_dynamic_url": false
+    },
+    {
+      "matches": [
         "<all_urls>"
       ],
       "resources": [
-        "**/*",
-        "*"
+        "assets/site_blocker.ts-0463ffd6.js"
       ],
       "use_dynamic_url": false
     }
